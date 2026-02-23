@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy 18th Anniversary – Ashu & Saachi 💕</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&family=Dancing+Script:wght@600;700&display=swap"
+    rel="stylesheet" />
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --rose: #c9607a;
+      --gold: #d4a84b;
+      --cream: #fff8f0;
+      --dark: #1a0a12;
+      --pink-lt: #fce4ec;
+    }
+
+
+
+    body {
+      background: var(--dark);
+      color: #fff;
+      font-family: 'Lato', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* ─── FLOATING PARTICLES ─── */
+    #particles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 1.2rem;
+      opacity: 0;
+      animation: floatUp linear infinite;
+      user-select: none;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(100vh) scale(0.6) rotate(0deg);
+        opacity: 0.8;
+      }
+
+      100% {
+        transform: translateY(-120px) scale(1.2) rotate(30deg);
+        opacity: 0;
+      }
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 100;
+      background: rgba(26, 10, 18, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(212, 168, 75, 0.25);
+      display: flex;
+      justify-content: center;
+      gap: 2.5rem;
+      padding: 1rem;
+    }
+
+    nav a {
+      color: var(--gold);
+      text-decoration: none;
+      font-family: 'Lato', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: #fff;
+    }
+
+    /* ─── HERO ─── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 7rem 1.5rem 4rem;
+      position: relative;
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(201, 96, 122, 0.25) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 30%, rgba(212, 168, 75, 0.18) 0%, transparent 55%),
+        linear-gradient(160deg, #1a0a12 0%, #2d0b1e 50%, #1a0a12 100%);
+    }
+
+    .badge {
+      display: inline-block;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-size: 0.72rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 0.4rem 1.4rem;
+      border-radius: 50px;
+      margin-bottom: 1.8rem;
+      animation: fadeDown 1s ease both;
+    }
+
+    .hero-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(3rem, 10vw, 7rem);
+      line-height: 1.1;
+      background: linear-gradient(135deg, #f8d49a, var(--gold), #c9607a, #f8d49a);
+      background-size: 300%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shimmer 5s linear infinite, fadeDown 1.2s ease 0.3s both;
+    }
+
+    @keyframes shimmer {
+      to {
+        background-position: 300% center;
+      }
+    }
+
+    .hero-names {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 5vw, 3.2rem);
+      color: #fff;
+      margin-top: 0.5rem;
+      letter-spacing: 4px;
+      animation: fadeDown 1.2s ease 0.5s both;
+    }
+
+    .hero-names span {
+      color: var(--rose);
+    }
+
+    .years-circle {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      border: 3px solid var(--gold);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 2.5rem auto 1rem;
+      background: rgba(212, 168, 75, 0.08);
+      animation: fadeUp 1.2s ease 0.8s both, pulse 3s ease-in-out infinite;
+      box-shadow: 0 0 40px rgba(212, 168, 75, 0.2);
+    }
+
+    .years-circle .num {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .years-circle .lbl {
+      font-size: 0.65rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #ddd;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        box-shadow: 0 0 30px rgba(212, 168, 75, 0.2);
+      }
+
+      50% {
+        box-shadow: 0 0 60px rgba(212, 168, 75, 0.45);
+      }
+    }
+
+    .hero-sub {
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.65);
+      letter-spacing: 1px;
+      margin-top: 0.5rem;
+      animation: fadeUp 1.2s ease 1s both;
+    }
+
+    .scroll-hint {
+      margin-top: 3.5rem;
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      color: rgba(255, 255, 255, 0.4);
+      text-transform: uppercase;
+      animation: fadeUp 1s ease 1.5s both, bounce 2s ease-in-out 2.5s infinite;
+    }
+
+    @keyframes bounce {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(8px);
+      }
+    }
+
+    /* ─── SECTIONS COMMON ─── */
+    section {
+      position: relative;
+      z-index: 1;
+      padding: 6rem 1.5rem;
+    }
+
+    .section-label {
+      text-align: center;
+      font-size: 0.72rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.8rem;
+    }
+
+    .section-title {
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 5vw, 3rem);
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, #fff 30%, var(--gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .divider {
+      width: 60px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--rose), var(--gold), transparent);
+      margin: 0 auto 3.5rem;
+    }
+
+    /* ─── GALLERY ─── */
+    #gallery {
+      background: linear-gradient(180deg, #1a0a12 0%, #220d18 100%);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .photo-card {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      aspect-ratio: 3/4;
+      cursor: pointer;
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(212, 168, 75, 0.15);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+    }
+
+    .photo-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      box-shadow: 0 20px 50px rgba(201, 96, 122, 0.35);
+    }
+
+    .photo-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+
+    .photo-card:hover img {
+      transform: scale(1.08);
+    }
+
+    .photo-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(26, 10, 18, 0.7) 0%, transparent 50%);
+      opacity: 0;
+      transition: opacity 0.4s;
+      display: flex;
+      align-items: flex-end;
+      padding: 1.2rem;
+    }
+
+    .photo-card:hover .photo-overlay {
+      opacity: 1;
+    }
+
+    .photo-caption {
+      font-size: 0.85rem;
+      color: var(--gold);
+      letter-spacing: 1px;
+    }
+
+    /* ─── LIGHTBOX ─── */
+    #lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(0, 0, 0, 0.92);
+      align-items: center;
+      justify-content: center;
+    }
+
+    #lightbox.active {
+      display: flex;
+    }
+
+    #lightbox img {
+      max-width: 90vw;
+      max-height: 90vh;
+      border-radius: 12px;
+      box-shadow: 0 0 60px rgba(212, 168, 75, 0.3);
+    }
+
+    #lightbox .close-lb {
+      position: absolute;
+      top: 1.5rem;
+      right: 2rem;
+      font-size: 2.5rem;
+      color: #fff;
+      cursor: pointer;
+      opacity: 0.7;
+      transition: opacity 0.2s;
+    }
+
+    #lightbox .close-lb:hover {
+      opacity: 1;
+    }
+
+    /* ─── VIDEO ─── */
+    #video-section {
+      background: linear-gradient(160deg, #220d18 0%, #1a0a12 100%);
+      text-align: center;
+    }
+
+    .video-wrapper {
+      max-width: 800px;
+      margin: 0 auto;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 0 60px rgba(201, 96, 122, 0.3);
+      border: 2px solid rgba(212, 168, 75, 0.2);
+      position: relative;
+    }
+
+    .video-wrapper video {
+      width: 100%;
+      display: block;
+      background: #000;
+    }
+
+    .video-glow {
+      position: absolute;
+      inset: -2px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, var(--rose), var(--gold), var(--rose));
+      z-index: -1;
+      animation: rotateBorder 4s linear infinite;
+    }
+
+    @keyframes rotateBorder {
+      to {
+        filter: hue-rotate(360deg);
+      }
+    }
+
+    /* ─── MESSAGE ─── */
+    #message {
+      background: linear-gradient(160deg, #1a0a12 0%, #2a0e1b 100%);
+      text-align: center;
+    }
+
+    .message-card {
+      max-width: 780px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(212, 168, 75, 0.2);
+      border-radius: 24px;
+      padding: 3.5rem 2.5rem;
+      position: relative;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+    }
+
+    .quote-mark {
+      font-family: 'Playfair Display', serif;
+      font-size: 8rem;
+      line-height: 0.5;
+      color: rgba(212, 168, 75, 0.15);
+      position: absolute;
+      top: 1.5rem;
+      left: 1.5rem;
+    }
+
+    .message-text {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.05rem, 2.5vw, 1.35rem);
+      font-style: italic;
+      line-height: 1.9;
+      color: rgba(255, 255, 255, 0.88);
+      margin-bottom: 2rem;
+      position: relative;
+    }
+
+    .message-text .highlight {
+      color: var(--gold);
+      font-style: normal;
+      font-weight: 700;
+    }
+
+    .sig {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .sig-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .sig-name {
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.6rem;
+      color: var(--rose);
+    }
+
+    .sig-role {
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    .heart-divider {
+      color: var(--gold);
+      font-size: 1.5rem;
+      align-self: center;
+    }
+
+    /* ─── TIMELINE ─── */
+    #timeline {
+      background: linear-gradient(180deg, #2a0e1b 0%, #1a0a12 100%);
+    }
+
+    .timeline-wrap {
+      max-width: 700px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .timeline-line {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, transparent, var(--rose), var(--gold), var(--rose), transparent);
+      transform: translateX(-50%);
+    }
+
+    .tl-item {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+      position: relative;
+    }
+
+    .tl-item:nth-child(odd) {
+      flex-direction: row-reverse;
+      text-align: right;
+    }
+
+    .tl-item:nth-child(even) {
+      text-align: left;
+    }
+
+    .tl-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--gold);
+      border: 3px solid var(--dark);
+      box-shadow: 0 0 12px var(--gold);
+      flex-shrink: 0;
+      position: relative;
+      z-index: 2;
+    }
+
+    .tl-content {
+      flex: 1;
+    }
+
+    .tl-year {
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .tl-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      color: rgba(255, 255, 255, 0.85);
+      margin-top: 0.2rem;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      text-align: center;
+      padding: 3rem 1.5rem;
+      background: #120609;
+      border-top: 1px solid rgba(212, 168, 75, 0.12);
+    }
+
+    footer .footer-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2rem;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+
+    footer p {
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.3);
+      letter-spacing: 1px;
+      margin-top: 0.4rem;
+    }
+
+    footer .hearts {
+      font-size: 1.5rem;
+      margin: 0.8rem 0;
+    }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeDown {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 600px) {
+      .timeline-line {
+        left: 16px;
+      }
+
+      .tl-item,
+      .tl-item:nth-child(odd) {
+        flex-direction: row;
+        text-align: left;
+      }
+
+      nav {
+        gap: 1rem;
+        font-size: 0.75rem;
+      }
+
+      .message-card {
+        padding: 2.5rem 1.5rem;
+      }
+    }
+
+    /* ─── GIFT OVERLAY ─── */
+    #gift-overlay {
+      position: fixed;
+      inset: 0;
+      background: var(--dark);
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 1s ease, visibility 1s;
+    }
+
+    #gift-overlay.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .gift-container {
+      text-align: center;
+      animation: fadeUp 1s ease both;
+    }
+
+    .gift-btn {
+      font-size: 5rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.3s ease;
+      filter: drop-shadow(0 0 20px rgba(212, 168, 75, 0.4));
+    }
+
+    .gift-btn:hover {
+      transform: scale(1.15);
+    }
+
+    .gift-text {
+      margin-top: 1.5rem;
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.5rem;
+      color: var(--gold);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- GIFT OVERLAY -->
+  <div id="gift-overlay">
+    <div class="gift-container">
+      <button class="gift-btn" onclick="revealGift()">🎁</button>
+      <div class="gift-text">Open Your Gift</div>
+    </div>
+  </div>
+
+  <!-- FLOATING HEARTS -->
+  <div id="particles"></div>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#hero">Home</a>
+    <a href="#gallery">Moments</a>
+    <a href="#video-section">Video</a>
+    <a href="#timeline">Journey 💛</a>
+    <a href="#message">Our Wish</a>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="badge">✦ 18 Beautiful Years ✦</div>
+    <h1 class="hero-title">Happy Anniversary</h1>
+    <div class="hero-names"><span>Ashu</span> &amp; <span>Saachi</span></div>
+    <div class="years-circle">
+      <span class="num">18</span>
+      <span class="lbl">Years Together</span>
+    </div>
+    <p class="hero-sub">Two souls, one beautiful journey 💕</p>
+    <div class="scroll-hint">↓ &nbsp; Scroll to relive the memories &nbsp; ↓</div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery">
+    <div class="section-label">📸 Memories</div>
+    <h2 class="section-title reveal">Beautiful Moments Together</h2>
+    <div class="divider"></div>
+    <div class="gallery-grid">
+      <div class="photo-card reveal" onclick="openLightbox('WhatsApp Image 2026-02-23 at 3.08.55 PM.jpeg')">
+        <img src="WhatsApp Image 2026-02-23 at 3.08.55 PM.jpeg" alt="By the Beach" />
+        <div class="photo-overlay"><span class="photo-caption">✦ Tea Garden Escape </span></div>
+      </div>
+      <div class="photo-card reveal" onclick="openLightbox('WhatsApp Image 2026-02-23 at 3.08.55 PM (1).jpeg')">
+        <img src="WhatsApp Image 2026-02-23 at 3.08.55 PM (1).jpeg" alt="Tea Garden Escape" />
+        <div class="photo-overlay"><span class="photo-caption">✦ By the Beach</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIGHTBOX -->
+  <div id="lightbox">
+    <span class="close-lb" onclick="closeLightbox()">✕</span>
+    <img id="lb-img" src="" alt="" />
+  </div>
+
+  <!-- VIDEO -->
+  <section id="video-section">
+    <div class="section-label">🎬 Special Video</div>
+    <h2 class="section-title reveal">A Moment to Remember</h2>
+    <div class="divider"></div>
+    <div class="video-wrapper reveal">
+      <div class="video-glow"></div>
+      <video id="anniversary-video" controls autoplay loop playsinline>
+        <source src="WhatsApp Video 2026-02-23 at 3.08.54 PM.mp4" type="video/mp4" />
+        Your browser does not support video.
+      </video>
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section id="timeline">
+    <div class="section-label">💛 Your Journey</div>
+    <h2 class="section-title reveal">18 Years of Love & Life</h2>
+    <div class="divider"></div>
+    <div class="timeline-wrap reveal">
+      <div class="timeline-line"></div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <div class="tl-year">23 Feb 2008</div>
+          <div class="tl-text">Two hearts found each other and said <br><em>"I do"</em> 💍</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <div class="tl-year">13 Nov 2011</div>
+          <div class="tl-text">Hardik was born — a bright bundle<br> of joy arrived! 👦🎉</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <div class="tl-year">14 Nov 2015</div>
+          <div class="tl-text">Avyaa arrived — completing the family <br>with love! 👧🌸</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <div class="tl-year">Adventures Together</div>
+          <div class="tl-text">Beaches, tea gardens, carnivals —<br> memories made everywhere 🌊🌿</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-content">
+          <div class="tl-year">23 Feb 2026 — Today</div>
+          <div class="tl-text">18 golden years of love, laughter <br>and togetherness 🎉</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MESSAGE FROM KIDS -->
+  <section id="message">
+    <div class="section-label">💌 From the Heart</div>
+    <h2 class="section-title reveal">A Message From Your Children</h2>
+    <div class="divider"></div>
+    <div class="message-card reveal">
+      <div class="quote-mark">"</div>
+      <p class="message-text">
+        Dear <span class="highlight">Mummy & Papa</span>,<br /><br />
+        Watching the two of you love each other every single day has been the
+        greatest gift of our lives. You have shown us what it truly means to
+        build a life together — with patience, with laughter, with kindness,
+        and with a love that never fades.<br /><br />
+        <span class="highlight">18 years</span> of partnership, of adventures, of making a home
+        filled with warmth — and we hope you have countless more years of
+        happiness ahead of you. You are not just our parents; you are our
+        inspiration.<br /><br />
+        We love you more than words can say. Happy Anniversary! 🎊
+      </p>
+      <div class="sig">
+        <div class="sig-item">
+          <span class="sig-name">Hardik</span>
+          <span class="sig-role">Your Son 💙</span>
+        </div>
+        <div class="heart-divider">💕</div>
+        <div class="sig-item">
+          <span class="sig-name">Avyaa</span>
+          <span class="sig-role">Your Daughter 🌸</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-title">Ashu & Saachi</div>
+    <div class="hearts">💕 🌹 💕</div>
+    <p>Together since 2008 · 18 Years of Love</p>
+    <p style="margin-top:0.8rem; color:rgba(255,255,255,0.15);">Made with ❤️ by Hardik & Avyaa · Feb 23, 2026</p>
+  </footer>
+
+  <script>
+    /* ── Floating hearts ── */
+    const emojis = ['❤️', '💕', '🌹', '💖', '✨', '💗', '🌸'];
+    function spawnHeart() {
+      const el = document.createElement('div');
+      el.className = 'heart';
+      el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      el.style.left = Math.random() * 100 + 'vw';
+      const dur = 8 + Math.random() * 8;
+      el.style.animationDuration = dur + 's';
+      el.style.animationDelay = Math.random() * 4 + 's';
+      el.style.fontSize = (0.8 + Math.random() * 1.2) + 'rem';
+      document.getElementById('particles').appendChild(el);
+      setTimeout(() => el.remove(), (dur + 4) * 1000);
+    }
+    setInterval(spawnHeart, 700);
+    for (let i = 0; i < 12; i++) spawnHeart();
+
+    /* ── Scroll reveal ── */
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    /* ── Lightbox ── */
+    function openLightbox(src) {
+      document.getElementById('lb-img').src = src;
+      document.getElementById('lightbox').classList.add('active');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('active');
+      document.getElementById('lb-img').src = '';
+    }
+    document.getElementById('lightbox').addEventListener('click', function (e) {
+      if (e.target === this) closeLightbox();
+    });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+    /* ── Custom Smooth Scroll (Adjustable Speed) ── */
+    function smoothScroll(targetId, duration) {
+      const target = document.querySelector(targetId);
+      if (!target) return;
+      const targetPosition = target.getBoundingClientRect().top + window.pageYOffset;
+      const startPosition = window.pageYOffset;
+      const distance = targetPosition - startPosition;
+      let startTime = null;
+
+      function animation(currentTime) {
+        if (startTime === null) startTime = currentTime;
+        const timeElapsed = currentTime - startTime;
+        const run = ease(timeElapsed, startPosition, distance, duration);
+        window.scrollTo(0, run);
+        if (timeElapsed < duration) requestAnimationFrame(animation);
+      }
+
+      function ease(t, b, c, d) {
+        t /= d / 2;
+        if (t < 1) return c / 2 * t * t + b;
+        t--;
+        return -c / 2 * (t * (t - 2) - 1) + b;
+      }
+
+      requestAnimationFrame(animation);
+    }
+
+    document.querySelectorAll('nav a').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href');
+        smoothScroll(targetId, 1500); // Duration in milliseconds (1.5 seconds)
+      });
+    });
+
+    /* ── Reveal Gift & Start Audio ── */
+    function revealGift() {
+      const overlay = document.getElementById('gift-overlay');
+      const video = document.getElementById('anniversary-video');
+
+      overlay.classList.add('hidden');
+
+      // Start video with sound
+      video.muted = false;
+      video.play().catch(error => {
+        console.log("Audio autoplay was prevented:", error);
+      });
+    }
+  </script>
+</body>
+
+</html>
